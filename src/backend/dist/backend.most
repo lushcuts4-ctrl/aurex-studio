@@ -1,0 +1,51 @@
+// Version: 1.0.0
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type ProjectId__478417951 = Nat;
+type ProjectId__535774148 = ProjectId__478417951;
+type Project__19257312 =
+  {
+    category : Text;
+    createdAt : Timestamp__851919047;
+    description : Text;
+    id : ProjectId__535774148;
+    title : Text;
+    updatedAt : Timestamp__851919047;
+    videoType : VideoType__780475562;
+    videoUrl : Text
+  };
+type TestimonialId__226211686 = TestimonialId__347260858;
+type TestimonialId__347260858 = Nat;
+type Testimonial__174139384 =
+  {
+    clientName : Text;
+    createdAt : Timestamp__851919047;
+    id : TestimonialId__226211686;
+    rating : Nat;
+    review : Text
+  };
+type Timestamp__301639476 = Int;
+type Timestamp__851919047 = Timestamp__301639476;
+type VideoType__780475562 = {#vimeo; #youtube};
+actor {
+  stable var nextProjectId : Nat;
+  stable var nextTestimonialId : Nat;
+  stable projects :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Project__19257312]];
+      var elementIndex : Nat__490723111
+    };
+  stable sessionTokens :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?(Text, Int)]];
+      var elementIndex : Nat__490723111
+    };
+  stable testimonials :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Testimonial__174139384]];
+      var elementIndex : Nat__490723111
+    }
+};

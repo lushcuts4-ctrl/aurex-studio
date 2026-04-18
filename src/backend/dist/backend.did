@@ -1,0 +1,86 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type VideoType = 
+ variant {
+   vimeo;
+   youtube;
+ };
+type UpdateProjectInput = 
+ record {
+   category: text;
+   description: text;
+   id: ProjectId;
+   title: text;
+   videoType: VideoType;
+   videoUrl: text;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Timestamp = int;
+type TestimonialId = nat;
+type Testimonial = 
+ record {
+   clientName: text;
+   createdAt: Timestamp;
+   id: TestimonialId;
+   rating: nat;
+   review: text;
+ };
+type ProjectId = nat;
+type Project = 
+ record {
+   category: text;
+   createdAt: Timestamp;
+   description: text;
+   id: ProjectId;
+   title: text;
+   updatedAt: Timestamp;
+   videoType: VideoType;
+   videoUrl: text;
+ };
+type CreateTestimonialInput = 
+ record {
+   clientName: text;
+   rating: nat;
+   review: text;
+ };
+type CreateProjectInput = 
+ record {
+   category: text;
+   description: text;
+   title: text;
+   videoType: VideoType;
+   videoUrl: text;
+ };
+service : {
+  adminCreateProject: (input: CreateProjectInput) -> (Project);
+  adminCreateTestimonial: (input: CreateTestimonialInput) -> (Testimonial);
+  adminDeleteProject: (id: ProjectId) -> (bool);
+  adminDeleteTestimonial: (id: nat) -> (bool);
+  adminLogin: (username: text, password: text) -> (opt text);
+  adminUpdateProject: (input: UpdateProjectInput) -> (bool);
+  chat: (message: text) -> (text);
+  getProject: (id: ProjectId) -> (opt Project) query;
+  listProjects: () -> (vec Project) query;
+  listTestimonials: () -> (vec Testimonial) query;
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  validateSession: (token: text) -> (bool) query;
+}
